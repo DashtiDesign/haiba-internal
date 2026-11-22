@@ -20,6 +20,7 @@ import PaywallPointsApps from "../../screens/PaywallPointsApps";
 import PaywallPointsGifts from "../../screens/PaywallPointsGifts";
 import PaywallBase from "../../screens/PaywallBase";
 import PaywallTable from "../../screens/PaywallTable";
+import PromoYear from "../../screens/PromoYear";
 
 /**
  * The Haiba page before launch: the student's price, VAT, the deposit and the two refund rules.
@@ -55,6 +56,7 @@ export const PROMOS = {
   timeline: PaywallTimeline,
   base: PaywallBase,
   table: PaywallTable,
+  year: PromoYear, // 22 Nov: option D, your year, back in the test
   points: PaywallPoints,
   pointsApps: PaywallPointsApps,
   pointsGifts: PaywallPointsGifts,

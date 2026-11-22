@@ -187,13 +187,14 @@ def patch_screen(name):
         # Lovable: images go through the shared Artwork component (WebP registry); the first one loads first
         s = s.replace('import { useHaiba } from "../store";', 'import { useHaiba } from "../store";\nimport Artwork from "../Artwork";', 1)
         s = s.replace("<img", "<Artwork priority", 1).replace("<img", "<Artwork")
-    if name.startswith("Promo") or name == "Travel":
+    if (name.startswith("Promo") and name != "PromoYear") or name == "Travel":
         # Promo tests and Travel: the CTA docks to the screen bottom and the "you are in early" sheet covers the screen
         s = s.replace('<div className="hb-fixed-bottom">', '<div className="hb-fixed-bottom hb-cta-dock">', 1)
         s = s.replace('padding: "36px 16px 20px 16px"', 'padding: "36px 16px calc(20px + env(safe-area-inset-bottom, 0px)) 16px"', 1)
         s = s.replace('position: "absolute", inset: "0", background: "rgba(20,16,40,0.5)", zIndex: "10"', 'position: "fixed", inset: "0", background: "rgba(20,16,40,0.5)", zIndex: "60"', 1)
         s = s.replace('padding: "0 20px 26px 20px", textAlign: "center"', 'padding: "0 20px calc(26px + env(safe-area-inset-bottom, 0px)) 20px", textAlign: "center", maxWidth: "430px", margin: "0 auto"', 1)
-    if name.startswith("Paywall") or name == "PlansConvert":
+    if name.startswith("Paywall") or name in ("PlansConvert", "PromoYear"):
+        # 22 Nov: PromoYear (option D, your year) is back in the paywall test, same dock and sheets as the arms
         # Paywall test: CTA docks flush to the screen bottom and pads around the home bar (Lovable, 4 Nov)
         s = s.replace('<div className="hb-fixed-bottom">', '<div className="hb-fixed-bottom hb-cta-dock">')
         s = s.replace('padding: "30px 16px 16px 16px"', 'padding: "30px 16px calc(16px + env(safe-area-inset-bottom, 0px)) 16px"')

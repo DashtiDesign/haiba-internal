@@ -588,6 +588,7 @@ export default function PrototypePanel() {
                           ["timeline", "C Timeline"],
                           ["base", "Base"],
                           ["table", "Table"],
+                          ["year", "D Your year"],
                           ["points", "Points"],
                           ["pointsApps", "Points + apps"],
                           ["pointsGifts", "Points + gifts"],
